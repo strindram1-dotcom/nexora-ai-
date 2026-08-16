@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  nexora-ai:
+    build: .
+    container_name: nexora_ai
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./mlruns:/app/mlruns
+      - ./nexora.db:/app/nexora.db
+    environment:
+      - NEXORA_FORCE_CPU=0
+    restart: unless-stopped
